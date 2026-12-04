@@ -1,12 +1,11 @@
 package com.example.expensetracker
 
-import android.app.Activity
 import android.app.DatePickerDialog
 import android.os.Bundle
 import android.widget.*
 import java.util.Calendar
 
-class AddExpenseActivity : Activity() {
+class AddExpenseActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

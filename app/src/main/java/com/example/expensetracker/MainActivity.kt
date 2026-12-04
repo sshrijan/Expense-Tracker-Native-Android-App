@@ -3,10 +3,14 @@ package com.example.expensetracker
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageButton
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.GravityCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.drawerlayout.widget.DrawerLayout
+import com.google.android.material.navigation.NavigationView
 
 
 class MainActivity : AppCompatActivity() {
@@ -15,23 +19,52 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-
-        val btnAddExpense = findViewById<Button>(R.id.btnAddExpense)
-        btnAddExpense.setOnClickListener {
-            val intent = Intent(this, AddExpenseActivity::class.java)
-            startActivity(intent)
+        val drawerLayout = findViewById<DrawerLayout>(R.id.drawerLayout)
+        val btnMenu = findViewById<ImageButton>(R.id.btnMenu)
+        btnMenu.setOnClickListener {
+            drawerLayout.openDrawer(GravityCompat.START)
         }
 
-        val btnViewAll = findViewById<Button>(R.id.btnViewAllExpenses)
-        btnViewAll.setOnClickListener {
-            val intent = Intent(this, ExpenseListActivity::class.java)
-            startActivity(intent)
-        }
+        val navigationView = findViewById<NavigationView>(R.id.navigationView)
+        navigationView.setNavigationItemSelectedListener { item ->
 
-        val btnAnalytics = findViewById<Button>(R.id.btnAnalytics)
-        btnAnalytics.setOnClickListener {
-            val intent = Intent(this, AnalyticsActivity::class.java)
-            startActivity(intent)
+            when (item.itemId) {
+
+                R.id.nav_dashboard -> {
+                    // Already on Dashboard
+                }
+
+                R.id.nav_profile -> {
+                    startActivity(Intent(this, ProfileActivity::class.java))
+                }
+
+                R.id.nav_add_expense -> {
+                    startActivity(Intent(this, AddExpenseActivity::class.java))
+                }
+
+                R.id.nav_expenses -> {
+                    startActivity(Intent(this, ExpenseListActivity::class.java))
+                }
+
+                R.id.nav_analytics -> {
+                    startActivity(Intent(this, AnalyticsActivity::class.java))
+                }
+
+                R.id.nav_budget -> {
+                    startActivity(Intent(this, BudgetActivity::class.java))
+                }
+
+                R.id.nav_settings -> {
+                    // We'll connect SettingsActivity later
+                }
+
+                R.id.nav_logout -> {
+                    // We'll implement logout confirmation later
+                }
+            }
+
+            drawerLayout.closeDrawer(GravityCompat.START)
+            true
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->

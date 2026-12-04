@@ -14,18 +14,36 @@
         android:padding="16dp">
 
         <!-- Heading -->
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Spending Analytics"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="#222222"/>
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="5dp">
+
+            <ImageButton
+                android:id="@+id/btnMenu"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Open navigation menu"
+                android:src="@android:drawable/ic_menu_sort_by_size"
+                app:tint="#20212B" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="Spending Analytics"
+                android:textColor="#171717"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
             android:text="Understand your spending habits"
             android:textSize="14sp"
             android:textColor="#777777"/>

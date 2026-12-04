@@ -1,6 +1,5 @@
 package com.example.expensetracker
 
-import android.app.Activity
 import android.graphics.Color
 import android.os.Bundle
 import android.widget.TextView
@@ -14,7 +13,7 @@ import com.github.mikephil.charting.data.BarData
 import com.github.mikephil.charting.data.BarDataSet
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter
 
-class AnalyticsActivity : Activity() {
+class AnalyticsActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

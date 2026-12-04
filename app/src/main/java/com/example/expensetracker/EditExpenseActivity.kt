@@ -1,10 +1,9 @@
 package com.example.expensetracker
 
-import android.app.Activity
 import android.os.Bundle
 import android.widget.*
 
-class EditExpenseActivity : Activity() {
+class EditExpenseActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
