@@ -55,11 +55,23 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 R.id.nav_settings -> {
-                    // We'll connect SettingsActivity later
+                    startActivity(Intent(this, SettingsActivity::class.java))
                 }
 
                 R.id.nav_logout -> {
-                    // We'll implement logout confirmation later
+                    val preferences = getSharedPreferences(
+                        "ExpenseTrackerAuth",
+                        MODE_PRIVATE
+                    )
+
+                    preferences.edit().clear().apply()
+
+                    val intent = Intent(this, LoginActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
+                            Intent.FLAG_ACTIVITY_CLEAR_TASK
+
+                    startActivity(intent)
+                    finish()
                 }
             }
 

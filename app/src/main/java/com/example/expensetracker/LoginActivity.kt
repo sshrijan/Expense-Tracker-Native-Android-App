@@ -12,6 +12,20 @@ class LoginActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val preferences = getSharedPreferences(
+            "ExpenseTrackerAuth",
+            MODE_PRIVATE
+        )
+
+        val isLoggedIn = preferences.getBoolean("isLoggedIn", false)
+
+        if (isLoggedIn) {
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
+            return
+        }
+
         setContentView(R.layout.activity_login)
 
         val etEmail = findViewById<EditText>(R.id.etLoginEmail)
@@ -43,6 +57,11 @@ class LoginActivity : Activity() {
                 etPassword.error = "Password must be at least 6 characters"
                 return@setOnClickListener
             }
+
+            preferences.edit()
+                .putBoolean("isLoggedIn", true)
+                .putString("userEmail", email)
+                .apply()
 
             Toast.makeText(
                 this,
