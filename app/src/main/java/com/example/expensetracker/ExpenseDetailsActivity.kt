@@ -14,25 +14,29 @@ class ExpenseDetailsActivity : BaseActivity() {
         setContentView(R.layout.activity_expense_details)
 
         val title = intent.getStringExtra("title") ?: "Unknown"
-        val amount = intent.getStringExtra("amount") ?: "0"
+        val amount = intent.getIntExtra("amount", 0)
+        val currencyCode = intent.getStringExtra("currencyCode") ?: "NPR"
         val category = intent.getStringExtra("category") ?: "Other"
         val date = intent.getStringExtra("date") ?: "Not selected"
         val description = intent.getStringExtra("description") ?: "No description"
 
         findViewById<TextView>(R.id.tvDetailTitle).text = title
-        findViewById<TextView>(R.id.tvDetailAmount).text = "NPR $amount"
+        findViewById<TextView>(R.id.tvDetailAmount).text = "$currencyCode $amount"
         findViewById<TextView>(R.id.tvDetailCategory).text = category
         findViewById<TextView>(R.id.tvDetailDate).text = date
         findViewById<TextView>(R.id.tvDetailDescription).text = description
 
         findViewById<Button>(R.id.btnEditExpense).setOnClickListener {
-            val intent = Intent(this, EditExpenseActivity::class.java)
-            intent.putExtra("title", title)
-            intent.putExtra("amount", amount)
-            intent.putExtra("category", category)
-            intent.putExtra("date", date)
-            intent.putExtra("description", description)
-            startActivity(intent)
+            val editIntent = Intent(this, EditExpenseActivity::class.java)
+
+            editIntent.putExtra("title", title)
+            editIntent.putExtra("amount", amount)
+            editIntent.putExtra("currencyCode", currencyCode)
+            editIntent.putExtra("category", category)
+            editIntent.putExtra("date", date)
+            editIntent.putExtra("description", description)
+
+            startActivity(editIntent)
         }
 
         findViewById<Button>(R.id.btnDeleteExpense).setOnClickListener {

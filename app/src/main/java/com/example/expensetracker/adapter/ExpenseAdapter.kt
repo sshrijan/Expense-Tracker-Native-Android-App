@@ -1,16 +1,23 @@
-package com.example.expensetracker
+package com.example.expensetracker.adapter
 
 import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
-import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
+import com.example.expensetracker.model.Expense
+import com.example.expensetracker.ExpenseDetailsActivity
+import com.example.expensetracker.R
 
 class ExpenseAdapter(
-    private val expenseList: List<Expense>
+    private var expenses: List<Expense>
 ) : RecyclerView.Adapter<ExpenseAdapter.ExpenseViewHolder>() {
+
+    fun updateExpenses(newExpenses: List<Expense>) {
+        expenses = newExpenses
+        notifyDataSetChanged()
+    }
 
     class ExpenseViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
@@ -35,17 +42,22 @@ class ExpenseAdapter(
         holder: ExpenseViewHolder,
         position: Int
     ) {
-        val expense = expenseList[position]
+        val expense = expenses[position]
 
         holder.name.text = expense.name
         holder.category.text = expense.category
-        holder.amount.text = expense.amount
+
+        holder.amount.text = "${expense.currencyCode} ${expense.amount}"
 
         holder.itemView.setOnClickListener {
-            val intent = Intent(holder.itemView.context, ExpenseDetailsActivity::class.java)
+            val intent = Intent(
+                holder.itemView.context,
+                ExpenseDetailsActivity::class.java
+            )
 
             intent.putExtra("title", expense.name)
             intent.putExtra("amount", expense.amount)
+            intent.putExtra("currencyCode", expense.currencyCode)
             intent.putExtra("category", expense.category)
             intent.putExtra("date", "03 Dec 2026")
             intent.putExtra("description", "Sample expense description")
@@ -55,6 +67,6 @@ class ExpenseAdapter(
     }
 
     override fun getItemCount(): Int {
-        return expenseList.size
+        return expenses.size
     }
 }

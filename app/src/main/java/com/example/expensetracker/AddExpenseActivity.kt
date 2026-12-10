@@ -1,8 +1,16 @@
+
 package com.example.expensetracker
 
 import android.app.DatePickerDialog
 import android.os.Bundle
 import android.widget.*
+import androidx.lifecycle.ViewModelProvider
+import com.example.expensetracker.data.local.DatabaseProvider
+import com.example.expensetracker.model.Expense
+import com.example.expensetracker.repository.ExpenseRepository
+import com.example.expensetracker.utils.CurrencyPreferences
+import com.example.expensetracker.viewmodel.ExpenseViewModel
+import com.example.expensetracker.viewmodel.ExpenseViewModelFactory
 import java.util.Calendar
 
 class AddExpenseActivity : BaseActivity() {
@@ -15,8 +23,15 @@ class AddExpenseActivity : BaseActivity() {
         val amount = findViewById<EditText>(R.id.etExpenseAmount)
         val category = findViewById<Spinner>(R.id.spExpenseCategory)
         val dateButton = findViewById<Button>(R.id.btnSelectDate)
-        val description = findViewById<EditText>(R.id.etExpenseDescription)
         val saveButton = findViewById<Button>(R.id.btnSaveExpense)
+
+        // Create ViewModel with Room dependencies
+        val database = DatabaseProvider.getDatabase(this)
+        val repository = ExpenseRepository(database.expenseDao())
+        val factory = ExpenseViewModelFactory(repository)
+
+        val viewModel = ViewModelProvider(this, factory)
+            .get(ExpenseViewModel::class.java)
 
         // Category dropdown
         val categories = listOf(
@@ -65,19 +80,15 @@ class AddExpenseActivity : BaseActivity() {
 
             val expenseTitle = title.text.toString().trim()
             val expenseAmount = amount.text.toString().trim()
+            val parsedAmount = expenseAmount.toIntOrNull()
 
             when {
                 expenseTitle.isEmpty() -> {
                     title.error = "Please enter expense title"
                 }
 
-                expenseAmount.isEmpty() -> {
-                    amount.error = "Please enter amount"
-                }
-
-                expenseAmount.toBigDecimalOrNull() == null ||
-                        expenseAmount.toBigDecimal() <= java.math.BigDecimal.ZERO -> {
-                    amount.error = "Enter a valid amount greater than zero"
+                parsedAmount == null || parsedAmount <= 0 -> {
+                    amount.error = "Enter a valid whole amount greater than zero"
                 }
 
                 category.selectedItemPosition == 0 -> {
@@ -97,11 +108,27 @@ class AddExpenseActivity : BaseActivity() {
                 }
 
                 else -> {
-                    Toast.makeText(
-                        this,
-                        "Expense validated successfully!",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    val selectedCurrency =
+                        CurrencyPreferences.getCurrencyCode(this)
+
+                    val expense = Expense(
+                        name = expenseTitle,
+                        category = category.selectedItem.toString(),
+                        amount = parsedAmount,
+                        currencyCode = selectedCurrency
+                    )
+
+                    saveButton.isEnabled = false
+
+                    viewModel.addExpense(expense) {
+                        Toast.makeText(
+                            this,
+                            "Expense saved successfully!",
+                            Toast.LENGTH_SHORT
+                        ).show()
+
+                        finish()
+                    }
                 }
             }
         }

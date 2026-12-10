@@ -1,6 +1,6 @@
 package com.example.expensetracker
 
-import android.app.Activity
+import androidx.appcompat.app.AppCompatActivity
 import android.content.Intent
 import android.graphics.Color
 import android.view.Gravity
@@ -11,7 +11,7 @@ import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 
-open class BaseActivity : Activity() {
+open class BaseActivity : AppCompatActivity() {
 
     override fun setContentView(layoutResID: Int) {
 
