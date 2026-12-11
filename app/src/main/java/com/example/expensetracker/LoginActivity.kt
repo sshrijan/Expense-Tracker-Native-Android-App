@@ -27,6 +27,7 @@ class LoginActivity : Activity() {
         }
 
         setContentView(R.layout.activity_login)
+        SystemBarHelper.configure(this)
 
         val etEmail = findViewById<EditText>(R.id.etLoginEmail)
         val etPassword = findViewById<EditText>(R.id.etLoginPassword)

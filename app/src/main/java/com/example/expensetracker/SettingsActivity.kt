@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.Spinner
+import androidx.appcompat.app.AppCompatDelegate
 
 class SettingsActivity : BaseActivity() {
 
@@ -18,7 +19,7 @@ class SettingsActivity : BaseActivity() {
 
         val preferences = getSharedPreferences("ExpenseTrackerSettings", MODE_PRIVATE)
 
-        val themes = listOf("Light", "Dark")
+        val themes = listOf("Light", "Dark", "System Default")
 
         val adapter = ArrayAdapter(
             this,
@@ -32,7 +33,7 @@ class SettingsActivity : BaseActivity() {
 
         spTheme.adapter = adapter
 
-        val savedTheme = preferences.getString("theme", "Light")
+        val savedTheme = preferences.getString("theme", "System Default")
         spTheme.setSelection(themes.indexOf(savedTheme).coerceAtLeast(0))
 
         spTheme.onItemSelectedListener =
@@ -49,6 +50,14 @@ class SettingsActivity : BaseActivity() {
                     preferences.edit()
                         .putString("theme", selectedTheme)
                         .apply()
+
+                    AppCompatDelegate.setDefaultNightMode(
+                        when (selectedTheme) {
+                            "Light" -> AppCompatDelegate.MODE_NIGHT_NO
+                            "Dark" -> AppCompatDelegate.MODE_NIGHT_YES
+                            else -> AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+                        }
+                    )
                 }
 
                 override fun onNothingSelected(

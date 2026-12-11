@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="#F5F6FA"
+    android:background="@color/screen_background"
     android:fillViewport="true">
 
 
@@ -27,14 +27,14 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Open navigation menu"
                 android:src="@android:drawable/ic_menu_sort_by_size"
-                app:tint="#20212B" />
+                app:tint="@color/primary_text" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:text="My Profile"
-                android:textColor="#171717"
+                android:textColor="@color/primary_text"
                 android:textSize="26sp"
                 android:textStyle="bold" />
 
@@ -66,7 +66,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Shrijan Shrestha"
-                    android:textColor="#171717"
+                    android:textColor="@color/primary_text"
                     android:textSize="22sp"
                     android:textStyle="bold"
                     android:layout_marginTop="16dp" />
@@ -74,11 +74,11 @@
                 <TextView
                     android:id="@+id/tvProfileEmail"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="15dp"
+                    android:layout_marginTop="6dp"
                     android:text="shrijan@example.com"
-                    android:textColor="#555555"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp" />
+                    android:textColor="@color/secondary_text"
+                    android:textSize="14sp" />
 
             </LinearLayout>
 
@@ -88,7 +88,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Account Information"
-            android:textColor="#171717"
+            android:textColor="@color/primary_text"
             android:textSize="18sp"
             android:textStyle="bold"
             android:layout_marginTop="28dp"
@@ -110,7 +110,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Full Name"
-                    android:textColor="#777777"
+                    android:textColor="@color/secondary_text"
                     android:textSize="13sp" />
 
                 <TextView
@@ -118,7 +118,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Shrijan Shrestha"
-                    android:textColor="#20212B"
+                    android:textColor="@color/primary_text"
                     android:textSize="16sp"
                     android:layout_marginBottom="16dp" />
 
@@ -126,7 +126,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Email Address"
-                    android:textColor="#777777"
+                    android:textColor="@color/secondary_text"
                     android:textSize="13sp" />
 
                 <TextView
@@ -134,7 +134,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="shrijan@example.com"
-                    android:textColor="#20212B"
+                    android:textColor="@color/primary_text"
                     android:textSize="16sp" />
 
             </LinearLayout>

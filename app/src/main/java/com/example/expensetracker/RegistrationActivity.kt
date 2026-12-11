@@ -13,6 +13,7 @@ class RegistrationActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_register)
+        SystemBarHelper.configure(this)
 
         val etName = findViewById<EditText>(R.id.etRegisterName)
         val etEmail = findViewById<EditText>(R.id.etRegisterEmail)

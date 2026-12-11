@@ -11,7 +11,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F6FA"
+    android:background="@color/screen_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -35,14 +35,14 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Open navigation menu"
                 android:src="@android:drawable/ic_menu_sort_by_size"
-                app:tint="#222222" />
+                app:tint="@color/primary_text" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:text="Hello, Shrijan 👋"
-                android:textColor="#20212B"
+                android:textColor="@color/primary_text"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
@@ -54,7 +54,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:text="Here's your financial overview"
-            android:textColor="#777777"
+            android:textColor="@color/secondary_text"
             android:textSize="14sp" />
 
         <!-- Balance Card -->
@@ -107,7 +107,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:text="Spending Summary"
-            android:textColor="#20212B"
+            android:textColor="@color/primary_text"
             android:textSize="19sp"
             android:textStyle="bold" />
 
@@ -121,7 +121,7 @@
                 android:layout_width="0dp"
                 android:layout_height="110dp"
                 android:layout_weight="1"
-                app:cardBackgroundColor="@android:color/white"
+                app:cardBackgroundColor="@color/card_background"
                 app:cardCornerRadius="14dp"
                 app:cardElevation="6dp"
                 app:cardMaxElevation="6dp"
@@ -138,7 +138,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Monthly Budget"
-                        android:textColor="#777777"
+                        android:textColor="@color/secondary_text"
                         android:textSize="13sp" />
 
                     <TextView
@@ -147,7 +147,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:text="NPR 25,000"
-                        android:textColor="#20212B"
+                        android:textColor="@color/primary_text"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
@@ -159,7 +159,7 @@
                 android:layout_width="0dp"
                 android:layout_height="110dp"
                 android:layout_weight="1"
-                app:cardBackgroundColor="@android:color/white"
+                app:cardBackgroundColor="@color/card_background"
                 app:cardCornerRadius="14dp"
                 app:cardElevation="6dp"
                 app:cardMaxElevation="6dp"
@@ -176,7 +176,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Remaining Budget"
-                        android:textColor="#777777"
+                        android:textColor="@color/secondary_text"
                         android:textSize="13sp" />
 
                     <TextView
@@ -201,7 +201,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:text="Recent Expenses"
-            android:textColor="#20212B"
+            android:textColor="@color/primary_text"
             android:textSize="19sp"
             android:textStyle="bold" />
 
@@ -209,7 +209,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            app:cardBackgroundColor="@android:color/white"
+            app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="0dp"
             app:cardElevation="6dp"
             app:cardMaxElevation="6dp"
@@ -227,14 +227,14 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="🍔  Food"
-                    android:textColor="#333333"
+                    android:textColor="@color/primary_text"
                     android:textSize="15sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="NPR 500"
-                    android:textColor="#333333"
+                    android:textColor="@color/primary_text"
                     android:textSize="15sp" />
 
             </LinearLayout>
@@ -245,7 +245,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="0dp"
-            app:cardBackgroundColor="@android:color/white"
+            app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="0dp"
             app:cardElevation="6dp"
             app:cardMaxElevation="6dp"
@@ -263,62 +263,19 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="🚌  Transport"
-                    android:textColor="#333333"
+                    android:textColor="@color/primary_text"
                     android:textSize="15sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="NPR 1500"
-                    android:textColor="#333333"
+                    android:textColor="@color/primary_text"
                     android:textSize="15sp" />
 
             </LinearLayout>
 
         </androidx.cardview.widget.CardView>
-
-
-        <!-- Add Expense + View All Expenses in one row -->
-<!--        <LinearLayout-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginTop="28dp"-->
-<!--            android:orientation="horizontal">-->
-
-<!--            <Button-->
-<!--                android:id="@+id/btnAddExpense"-->
-<!--                android:layout_width="0dp"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:layout_marginEnd="6dp"-->
-<!--                android:layout_weight="1"-->
-<!--                android:text="+ Add Expense"-->
-<!--                android:textAllCaps="false" />-->
-
-<!--            <Button-->
-<!--                android:id="@+id/btnViewAllExpenses"-->
-<!--                android:layout_width="0dp"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:layout_marginStart="6dp"-->
-<!--                android:layout_weight="1"-->
-<!--                android:text="View All"-->
-<!--                android:textAllCaps="false" />-->
-
-<!--        </LinearLayout>-->
-
-<!--        &lt;!&ndash; View Analytics Button &ndash;&gt;-->
-<!--        <Button-->
-<!--            android:id="@+id/btnAnalytics"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:text="View Analytics"-->
-<!--            android:textAllCaps="false" />-->
-<!--        <Button-->
-<!--            android:id="@+id/btnBudget"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:layout_marginTop="12dp"-->
-<!--            android:text="View Budget"-->
-<!--            android:textAllCaps="false"/>-->
 
     </LinearLayout>
 
@@ -328,9 +285,9 @@
         android:layout_width="280dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        android:background="#FFFFFF"
-        app:itemTextColor="#20212B"
-        app:itemIconTint="#20212B"
+        android:background="@color/card_background"
+        app:itemTextColor="@color/primary_text"
+        app:itemIconTint="@color/primary_text"
         app:menu="@menu/drawer_menu" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

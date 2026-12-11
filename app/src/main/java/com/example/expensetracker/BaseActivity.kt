@@ -1,13 +1,18 @@
+
 package com.example.expensetracker
 
-import androidx.appcompat.app.AppCompatActivity
 import android.content.Intent
 import android.graphics.Color
 import android.view.Gravity
 import android.view.LayoutInflater
-import android.view.View
 import android.widget.ImageButton
+import android.widget.FrameLayout
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import androidx.core.view.GravityCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
 
@@ -15,12 +20,14 @@ open class BaseActivity : AppCompatActivity() {
 
     override fun setContentView(layoutResID: Int) {
 
-        // Inflate the Activity's original layout
+        // Inflate the original activity layout
         val contentView = LayoutInflater.from(this)
             .inflate(layoutResID, null, false)
 
-        // Create the reusable DrawerLayout
-        val drawerLayout = DrawerLayout(this)
+        // Create the DrawerLayout
+        val drawerLayout = DrawerLayout(this).apply {
+            setBackgroundColor(Color.TRANSPARENT)
+        }
 
         drawerLayout.addView(
             contentView,
@@ -30,15 +37,21 @@ open class BaseActivity : AppCompatActivity() {
             )
         )
 
-        // Create the NavigationView
+        // Create NavigationView
+        // Create NavigationView
         val navigationView = NavigationView(this).apply {
             inflateMenu(R.menu.drawer_menu)
-            setBackgroundColor(Color.WHITE)
-            itemTextColor = android.content.res.ColorStateList.valueOf(
-                Color.rgb(32, 33, 43)
+
+            setBackgroundColor(
+                ContextCompat.getColor(context, R.color.card_background)
             )
-            itemIconTintList = android.content.res.ColorStateList.valueOf(
-                Color.rgb(32, 33, 43)
+
+            itemTextColor = ContextCompat.getColorStateList(
+                context, R.color.primary_text
+            )
+
+            itemIconTintList = ContextCompat.getColorStateList(
+                context, R.color.primary_text
             )
         }
 
@@ -51,17 +64,65 @@ open class BaseActivity : AppCompatActivity() {
 
         drawerLayout.addView(navigationView, drawerParams)
 
-        // Display the Activity with its drawer
-        super.setContentView(drawerLayout)
+        // Outer container provides the system bar background
+        val rootLayout = FrameLayout(this).apply {
+            setBackgroundColor(Color.rgb(18, 18, 18))
+        }
 
-        // Connect the hamburger button
+        rootLayout.addView(
+            drawerLayout,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
+        )
+
+        super.setContentView(rootLayout)
+
+        // Enable edge-to-edge
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
+        window.statusBarColor = Color.TRANSPARENT
+        window.navigationBarColor = Color.TRANSPARENT
+        window.isNavigationBarContrastEnforced = false
+
+        // Use white system icons
+        WindowCompat.getInsetsController(window, rootLayout).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
+
+        // Keep DrawerLayout below the system bars
+        ViewCompat.setOnApplyWindowInsetsListener(rootLayout) { _, insets ->
+
+            val systemBars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars()
+            )
+
+            val params = drawerLayout.layoutParams as FrameLayout.LayoutParams
+
+            params.setMargins(
+                systemBars.left,
+                systemBars.top,
+                systemBars.right,
+                systemBars.bottom
+            )
+
+            drawerLayout.layoutParams = params
+
+            insets
+        }
+
+        ViewCompat.requestApplyInsets(rootLayout)
+
+        // Hamburger button
         val menuButton = findViewById<ImageButton>(R.id.btnMenu)
 
         menuButton?.setOnClickListener {
             drawerLayout.openDrawer(GravityCompat.START)
         }
 
-        // Handle drawer menu selections
+        // Handle drawer selections
         navigationView.setNavigationItemSelectedListener { item ->
 
             when (item.itemId) {
@@ -88,6 +149,7 @@ open class BaseActivity : AppCompatActivity() {
                     startActivity(Intent(this, SettingsActivity::class.java))
 
                 R.id.nav_logout -> {
+
                     val preferences = getSharedPreferences(
                         "ExpenseTrackerAuth",
                         MODE_PRIVATE
@@ -96,6 +158,7 @@ open class BaseActivity : AppCompatActivity() {
                     preferences.edit().clear().apply()
 
                     val intent = Intent(this, LoginActivity::class.java)
+
                     intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or
                             Intent.FLAG_ACTIVITY_CLEAR_TASK
 

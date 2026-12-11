@@ -15,6 +15,7 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical"
+        android:background="@color/card_background"
         android:padding="16dp">
 
         <LinearLayout
@@ -28,7 +29,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Groceries"
-                android:textColor="#222222"
+                android:textColor="@color/primary_text"
                 android:textSize="16sp"
                 android:textStyle="bold"/>
 
@@ -38,7 +39,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="5dp"
                 android:text="Food • Today"
-                android:textColor="#777777"
+                android:textColor="@color/secondary_text"
                 android:textSize="13sp"/>
 
         </LinearLayout>
@@ -47,7 +48,7 @@
             android:id="@+id/tvExpenseAmount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="- NPR 1,200"
+            android:text="- 1,200"
             android:textColor="#E53935"
             android:textSize="15sp"
             android:textStyle="bold"/>

@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F6FA"
+    android:background="@color/screen_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -28,14 +28,14 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Open navigation menu"
                 android:src="@android:drawable/ic_menu_sort_by_size"
-                app:tint="#20212B" />
+                app:tint="@color/primary_text" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:text="My Budget"
-                android:textColor="#171717"
+                android:textColor="@color/primary_text"
                 android:textSize="24sp"
                 android:textStyle="bold" />
 
@@ -46,7 +46,7 @@
             android:layout_height="wrap_content"
             android:text="Manage your monthly spending limits"
             android:textSize="14sp"
-            android:textColor="#777777"/>
+            android:textColor="@color/secondary_text"/>
 
         <!-- Overall Budget -->
         <androidx.cardview.widget.CardView
@@ -75,7 +75,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:text="NPR 25,000"
+                    android:text="25,000"
                     android:textColor="#FFFFFF"
                     android:textSize="30sp"
                     android:textStyle="bold"/>
@@ -136,7 +136,9 @@
             android:layout_height="55dp"
             android:layout_marginTop="16dp"
             android:text="Set / Update Monthly Budget"
-            android:textAllCaps="false"/>
+            android:textAllCaps="false"
+            android:backgroundTint="@color/button_background"
+            />
 
         <!-- Category Heading -->
         <TextView
@@ -146,7 +148,7 @@
             android:text="Category Budgets"
             android:textSize="20sp"
             android:textStyle="bold"
-            android:textColor="#222222"/>
+            android:textColor="@color/primary_text"/>
 
         <!-- Food -->
         <androidx.cardview.widget.CardView
@@ -166,8 +168,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Food"
-                    android:textStyle="bold"
-                    android:textSize="16sp"/>
+                    android:textColor="@color/primary_text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
 
                 <ProgressBar
                     android:id="@+id/pbFood"
@@ -176,7 +179,7 @@
                     android:layout_height="9dp"
                     android:layout_marginTop="12dp"
                     android:max="100"
-                    android:progressTint="#2563EB"/>
+                    android:progressTint="#2563EB" />
 
                 <TextView
                     android:id="@+id/tvFoodBudget"
@@ -184,8 +187,8 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="Spent NPR 7,500 / Budget NPR 10,000"
-                    android:textColor="#777777"
-                    android:textSize="13sp"/>
+                    android:textColor="@color/secondary_text"
+                    android:textSize="13sp" />
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
@@ -209,7 +212,8 @@
                     android:layout_height="wrap_content"
                     android:text="Transport"
                     android:textStyle="bold"
-                    android:textSize="16sp"/>
+                    android:textSize="16sp"
+                    android:textColor="@color/primary_text"/>
 
                 <ProgressBar
                     android:id="@+id/pbTransport"
@@ -226,7 +230,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="Spent NPR 3,000 / Budget NPR 4,000"
-                    android:textColor="#777777"
+                    android:textColor="@color/secondary_text"
                     android:textSize="13sp"/>
 
             </LinearLayout>
@@ -251,7 +255,8 @@
                     android:layout_height="wrap_content"
                     android:text="Shopping"
                     android:textStyle="bold"
-                    android:textSize="16sp"/>
+                    android:textSize="16sp"
+                    android:textColor="@color/primary_text"/>
 
                 <ProgressBar
                     android:id="@+id/pbShopping"
@@ -268,7 +273,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="Spent NPR 5,000 / Budget NPR 4,000"
-                    android:textColor="#777777"
+                    android:textColor="@color/secondary_text"
                     android:textSize="13sp"/>
 
             </LinearLayout>
@@ -294,7 +299,8 @@
                     android:layout_height="wrap_content"
                     android:text="Entertainment"
                     android:textStyle="bold"
-                    android:textSize="16sp"/>
+                    android:textSize="16sp"
+                    android:textColor="@color/primary_text"/>
 
                 <ProgressBar
                     android:id="@+id/pbEntertainment"
@@ -311,7 +317,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:text="Spent NPR 1,000 / Budget NPR 2,000"
-                    android:textColor="#777777"
+                    android:textColor="@color/secondary_text"
                     android:textSize="13sp"/>
 
             </LinearLayout>

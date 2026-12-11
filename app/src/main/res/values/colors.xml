@@ -2,4 +2,13 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+        <color name="screen_background">#F5F6FA</color>
+        <color name="card_background">#FFFFFF</color>
+        <color name="primary_text">#20212B</color>
+        <color name="secondary_text">#555555</color>
+    <color name="button_background">#263A5B</color>
+    <color name="button_text">#FFFFFF</color>
+    <color name="edit_text">#FFFFFF</color>
+
+
 </resources>

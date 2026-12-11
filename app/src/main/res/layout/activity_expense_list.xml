@@ -4,7 +4,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F6FA">
+    android:background="@color/screen_background">
 
     <!-- Toolbar -->
     <LinearLayout
@@ -26,14 +26,14 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Open navigation menu"
             android:src="@android:drawable/ic_menu_sort_by_size"
-            app:tint="#20212B" />
+            app:tint="@color/primary_text" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
             android:text="My Expenses"
-            android:textColor="#171717"
+            android:textColor="@color/primary_text"
             android:textSize="24sp"
             android:textStyle="bold" />
 
@@ -46,6 +46,7 @@
         android:layout_height="0dp"
         android:padding="12dp"
         android:clipToPadding="false"
+        android:background="@color/screen_background"
         app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"

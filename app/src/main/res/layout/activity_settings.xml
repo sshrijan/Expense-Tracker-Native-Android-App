@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F6FA"
+    android:background="@color/screen_background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -26,14 +26,14 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Open menu"
                 android:src="@android:drawable/ic_menu_sort_by_size"
-                app:tint="#20212B" />
+                app:tint="@color/primary_text" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:text="Settings"
-                android:textColor="#20212B"
+                android:textColor="@color/primary_text"
                 android:textSize="23sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -44,7 +44,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
             android:text="Appearance"
-            android:textColor="#20212B"
+            android:textColor="@color/primary_text"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -52,7 +52,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="12dp"
             app:cardElevation="2dp">
 
@@ -66,7 +66,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Theme"
-                    android:textColor="#20212B"
+                    android:textColor="@color/primary_text"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -84,7 +84,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
             android:text="Notifications"
-            android:textColor="#20212B"
+            android:textColor="@color/primary_text"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -92,7 +92,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="12dp"
             app:cardElevation="2dp">
 
@@ -113,7 +113,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Enable Notifications"
-                        android:textColor="#20212B"
+                        android:textColor="@color/primary_text"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -122,7 +122,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="Receive budget and expense reminders"
-                        android:textColor="#555555"
+                        android:textColor="@color/secondary_text"
                         android:textSize="13sp" />
                 </LinearLayout>
 
@@ -141,7 +141,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
             android:text="Currency"
-            android:textColor="#20212B"
+            android:textColor="@color/primary_text"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -149,7 +149,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="12dp"
             app:cardElevation="2dp">
 
@@ -163,7 +163,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Select Currency"
-                    android:textColor="#20212B"
+                    android:textColor="@color/primary_text"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -181,7 +181,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
             android:text="Security"
-            android:textColor="#20212B"
+            android:textColor="@color/primary_text"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -189,7 +189,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="12dp"
             app:cardElevation="2dp">
 
@@ -199,8 +199,8 @@
                 android:layout_height="wrap_content"
                 android:layout_margin="12dp"
                 android:text="Change Password"
-                android:textColor="#FFFFFF"
-                android:backgroundTint="#263A5B" />
+                android:textColor="@color/card_background"
+                android:backgroundTint="@color/button_background" />
         </androidx.cardview.widget.CardView>
 
         <!-- About -->
@@ -209,7 +209,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
             android:text="About"
-            android:textColor="#20212B"
+            android:textColor="@color/primary_text"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -218,7 +218,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:layout_marginBottom="20dp"
-            app:cardBackgroundColor="#FFFFFF"
+            app:cardBackgroundColor="@color/card_background"
             app:cardCornerRadius="12dp"
             app:cardElevation="2dp">
 
@@ -232,7 +232,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Expense Tracker"
-                    android:textColor="#20212B"
+                    android:textColor="@color/primary_text"
                     android:textSize="17sp"
                     android:textStyle="bold" />
 
@@ -241,7 +241,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="Version 1.0.0"
-                    android:textColor="#555555"
+                    android:textColor="@color/secondary_text"
                     android:textSize="14sp" />
 
                 <TextView
@@ -249,7 +249,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:text="Manage your expenses and track your spending."
-                    android:textColor="#555555"
+                    android:textColor="@color/secondary_text"
                     android:textSize="14sp" />
             </LinearLayout>
         </androidx.cardview.widget.CardView>
