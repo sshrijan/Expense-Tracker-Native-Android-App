@@ -9,6 +9,7 @@
     <color name="button_background">#263A5B</color>
     <color name="button_text">#FFFFFF</color>
     <color name="edit_text">#FFFFFF</color>
+    <color name="red">#E53935</color>
 
 
 </resources>

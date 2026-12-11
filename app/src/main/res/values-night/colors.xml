@@ -7,5 +7,6 @@
     <color name="button_background">#90CAF9</color>
     <color name="button_text">#121212</color>
     <color name="edit_text">#2C2C2C</color>
+    <color name="red">#E53935</color>
 
 </resources>
